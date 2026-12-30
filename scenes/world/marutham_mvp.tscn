@@ -27,6 +27,9 @@
 [ext_resource type="PackedScene" path="res://ui/santhai_kollan_panel.tscn" id="25_sk"]
 [ext_resource type="PackedScene" path="res://ui/ending_screen.tscn" id="26_es"]
 [ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="27_tc"]
+[ext_resource type="Script" path="res://scripts/world/village_decorator.gd" id="28_vd"]
+[ext_resource type="Script" path="res://scripts/world/village_ambient_ai.gd" id="29_va"]
+[ext_resource type="Script" path="res://scripts/world/live_mission_director.gd" id="30_lm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.478, 0.58, 0.639, 1)
@@ -639,6 +642,22 @@ player_combat = NodePath("../../Kathir/SilambamCombat")
 [node name="EndingScreen" parent="UI" instance=ExtResource("26_es")]
 
 [node name="TouchControls" parent="UI" instance=ExtResource("27_tc")]
+
+[node name="VillageDecorator" type="Node3D" parent="."]
+script = ExtResource("28_vd")
+
+[node name="VillageAmbientAI" type="Node3D" parent="."]
+script = ExtResource("29_va")
+
+[node name="LiveMissionDirector" type="Node3D" parent="." node_paths=PackedStringArray("world_bootstrap", "player", "hud", "dialogue_runner", "kanmoi_water_mesh", "santhai_market", "cooking_station")]
+script = ExtResource("30_lm")
+world_bootstrap = NodePath("..")
+player = NodePath("../Kathir")
+hud = NodePath("../UI/HUD")
+dialogue_runner = NodePath("../Managers/DialogueRunner")
+kanmoi_water_mesh = NodePath("../KanmoiWaterPlane")
+santhai_market = NodePath("../Managers/SanthaiMarket")
+cooking_station = NodePath("../Managers/CookingStation")
 
 [editable path="UI/HUD"]
 [connection signal="pressed" from="UI/HUD/PauseButton" to="UI/PauseNotebook" method="set_open" binds= [true]]

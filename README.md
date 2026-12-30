@@ -4,6 +4,16 @@
 
 A stylized 3D open-world Tamil village life-sim, action-adventure, and mystery built with **Godot 4.3 (Mobile renderer, ETC2/ASTC)**.
 
+## Download (v2.0.0 — Live Village & Missions)
+
+- **Google Drive:** https://drive.google.com/file/d/1V6FPT4GA0LtfYBn83nCgZj1SGkWFxA2J/view?usp=drivesdk
+- **GitHub Direct Download:** https://github.com/kavisocialcom-oss/marutham-game/raw/main/releases/marutham_arm64.apk
+
+## What's New in v2.0.0
+
+- **Live Populated Village (`village_decorator.gd` + `village_ambient_ai.gd`):** Roads, meadow patches, Paattan veranda/kolam/thoranam, farm fences, Tea Kadai steam boiler, 4 colorful Vaara Santhai stalls, Mariamman Koil gopuram & festival serial lights, Kollan forge & ember pit, Muthu's Bullet bike, Oor School & Bus Stand with green TN bus, East Aaru riverbed & Ayyanar shrine, Check-Dam iron sluice & Singaram's SUV, 24 palm trees, circling birds, golden dust motes, **6 wandering villagers**, **2 cows**, **3 goats**, and **5 chickens**.
+- **Guided Live Missions (`live_mission_director.gd` + `quest_interactable.gd`):** Pulsing golden 3D quest beacon, floating NPC `!` markers, distinctive NPC silhouettes with labels, live distance objective tracker, pre-ripened starter crops, all **12 main missions** playable end-to-end (including the 3-step Check-Dam breach & Kanmoi flooding), plus **3 interactive side quests**.
+
 ## Project Structure
 
 - `project.godot` — Main configuration (autoloads, physics layers, input map, Mobile renderer)

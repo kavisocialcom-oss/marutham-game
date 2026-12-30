@@ -24,3 +24,11 @@
 - [x] `godot --headless --path marutham_mvp --quit` → main menu boots cleanly
 - [x] Automated headless smoke test verified: 8 crops, 12 main + 6 side quests, 5 NPCs, 12 crop plots, full crop loop (plough → seed → water → compost → grow → harvest), Tamil/English/Tanglish switching, all 3 dialogue JSONs, atomic save/load, all 4 endings, and all secondary scenes
 - [ ] Physical Android device playtest (pending user install on arm64-v8a device)
+
+## v2.0.0 — Live Village & Guided Missions Upgrade
+- Added `scripts/world/village_decorator.gd`: dirt roads, stone paths, grass meadows, Paattan porch/veranda/kolam/thoranam, farm fences & gate, motor room & well pulley, Tea Kadai thatched awning & boiler steam puffs, 4 colorful Vaara Santhai stalls, multi-tier Mariamman Koil Gopuram & glowing festival serial-light arches, Kollan forge & ember pit, Muthu mechanic shed & Bullet bike, Oor School & Clinic, Oor Bus Stand & TN green town bus, East Aaru riverbed & Ayyanar shrine, glowing gathering props, Check-Dam iron sluice & Singaram white SUV, 24 palm trees, bushes, brass streetlamps, floating 3D landmark signs, circling birds, and drifting golden dust motes.
+- Added `scripts/world/village_ambient_ai.gd`: 6 wandering villagers, 2 grazing cows, 3 goats, and 5 pecking chickens.
+- Added `scripts/world/quest_interactable.gd` & `scripts/world/live_mission_director.gd`: golden pulsing 3D quest beacon, floating NPC `!` markers, styled named NPCs with labels, pre-ripened starter crop plots, live distance objective tracker, all 12 main missions playable end-to-end (including 3-step Check-Dam breach & Kanmoi flooding), and 3 interactive world side quests (`paatti_samayal`, `meenakshi_pallikoodam`, `kollan_saval`).
+- Fixed `GameState.start_quest()` to guard against rewinding already-completed quests.
+- Upgraded `kathir.tscn` (added head & hair), `hud.tscn` (wider word-wrapped objective panel & compact mobile hotbar), and `main_menu.tscn` (v2.0 label).
+

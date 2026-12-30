@@ -145,23 +145,22 @@ text = "Menu"
 
 [node name="ObjectivePanel" type="PanelContainer" parent="."]
 layout_mode = 1
-anchors_preset = 6
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -36.0
+offset_left = -380.0
+offset_top = 208.0
 offset_right = -18.0
-offset_bottom = 12.0
+offset_bottom = 278.0
 grow_horizontal = 0
-grow_vertical = 2
 
 [node name="ObjectiveLabel" type="Label" parent="ObjectivePanel"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.65, 1)
 theme_override_font_sizes/font_size = 15
-text = "Pazhaya Vaasal"
+text = "1. Pazhaya Vaasal — Greet Muthu"
 horizontal_alignment = 2
+autowrap_mode = 2
 
 [node name="InteractPromptLabel" type="Label" parent="."]
 visible = false
@@ -227,49 +226,49 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -330.0
-offset_top = -62.0
-offset_right = 330.0
-offset_bottom = -12.0
+offset_left = -280.0
+offset_top = -56.0
+offset_right = 250.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 6
+theme_override_constants/separation = 5
 alignment = 1
 script = ExtResource("2_hb")
 slot_buttons = [NodePath("Slot1"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), NodePath("Slot6")]
 
 [node name="Slot1" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "1. Manvetti"
 
 [node name="Slot2" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "2. Aruvaal"
 
 [node name="Slot3" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "3. Water"
 
 [node name="Slot4" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "4. Seed"
 
 [node name="Slot5" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "5. Silambam"
 
 [node name="Slot6" type="Button" parent="HotbarUI"]
-custom_minimum_size = Vector2(102, 44)
+custom_minimum_size = Vector2(84, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "6. Koozh"

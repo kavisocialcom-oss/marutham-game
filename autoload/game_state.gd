@@ -58,7 +58,7 @@ func has_flag(flag_name: String) -> bool:
 	return bool(flags.get(flag_name, false))
 
 func start_quest(quest_id: String) -> void:
-	if quest_id.is_empty():
+	if quest_id.is_empty() or completed_quests.has(quest_id):
 		return
 	active_quest_id = quest_id
 	quest_updated.emit(active_quest_id)
