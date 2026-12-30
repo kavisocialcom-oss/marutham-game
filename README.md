@@ -2,48 +2,32 @@
 
 > *Reclaim the soil. Defend the water. Awaken Marutham.*
 
-A stylized 3D open-world Tamil village life-sim, action-adventure, and mystery built with **Godot 4.3 (Mobile renderer, ETC2/ASTC)**.
+An original, copyright-free 3D Tamil village farm-life, action-adventure, and mystery game built with **Godot 4.3 (Mobile / Vulkan, ETC2/ASTC)**.
 
-## Download (v2.0.0 — Live Village & Missions)
+## Download (v3.0.0 — Village Farm Life & Missions)
 
 - **Google Drive:** https://drive.google.com/file/d/1V6FPT4GA0LtfYBn83nCgZj1SGkWFxA2J/view?usp=drivesdk
 - **GitHub Direct Download:** https://github.com/kavisocialcom-oss/marutham-game/raw/main/releases/marutham_arm64.apk
 
-## What's New in v2.0.0
+## What's New in v3.0.0 (100% Original & Copyright-Free)
 
-- **Live Populated Village (`village_decorator.gd` + `village_ambient_ai.gd`):** Roads, meadow patches, Paattan veranda/kolam/thoranam, farm fences, Tea Kadai steam boiler, 4 colorful Vaara Santhai stalls, Mariamman Koil gopuram & festival serial lights, Kollan forge & ember pit, Muthu's Bullet bike, Oor School & Bus Stand with green TN bus, East Aaru riverbed & Ayyanar shrine, Check-Dam iron sluice & Singaram's SUV, 24 palm trees, circling birds, golden dust motes, **6 wandering villagers**, **2 cows**, **3 goats**, and **5 chickens**.
-- **Guided Live Missions (`live_mission_director.gd` + `quest_interactable.gd`):** Pulsing golden 3D quest beacon, floating NPC `!` markers, distinctive NPC silhouettes with labels, live distance objective tracker, pre-ripened starter crops, all **12 main missions** playable end-to-end (including the 3-step Check-Dam breach & Kanmoi flooding), plus **3 interactive side quests**.
-
-## Project Structure
-
-- `project.godot` — Main configuration (autoloads, physics layers, input map, Mobile renderer)
-- `autoload/` — `GameState`, `TimeManager`, `AudioManager`, `ProgressionManager`, `DataLoader`, `QuestManager`
-- `data/` — Crops, 12 main + 6 side quests, 5 NPC routines, 3 dialogue files (Tanglish / English / Tamil Unicode)
-- `scripts/` — Player, Silambam combat, Enemy/Boar AI, Farming/Livestock/Cooking, Santhai/Kollan economy, Rekla Race, Sand Lorry Stealth, Dialogue, World & UI controllers
-- `shaders/` — `stylized_foliage.gdshader`, `kanmoi_water.gdshader`
-- `scenes/` — `main_menu.tscn`, `marutham_mvp.tscn`, player, NPCs, threats, crop plots, kal, Rekla cart
-- `ui/` — `marutham_theme.tres`, HUD, dialogue box, 5-tab pause notebook, Santhai/Kollan panel, ending screen, mobile touch controls
-- `tools/` — `crops_balance.csv` and `csv_to_crops_json.py`
-- `builds/marutham_arm64.apk` — Signed Android APK (`arm64-v8a`)
+- **Drivable `Marutham Tractor` (`tractor_controller.gd`):** Mount/dismount with `USE`/`[E]`, steer with touch joystick or `WASD`, toggle headlights (`F`/`FLASH`), and **auto-plough, auto-plant, auto-water, and auto-harvest** simply by driving over crop plots.
+- **24 Crop Plots & Barn Expansion (`farm_expansion_builder.gd`):** Red-roofed Farm Barn, brass-banded Grain Silo Tower, Irrigation Water Tower, Compost Bin, Wooden Livestock Paddock (bought animals visibly appear inside!), Wooden Village Cart, Farm Shop station, and **12 extra plots** (`plot_13`–`plot_24`, **24 total** with vibrant crop colors and ripe glow).
+- **5-Tab Marutham Farm Hub (`farm_sim_ui.gd` + HUD `FARM` button):** Buy seeds for all 8 crops, buy Organic Uram compost, unlock Acres 2–5, upgrade irrigation/vehicles, sell harvested crops/eggs/milk/fish/herbs/ore from your Silo, buy/sell/feed livestock, collect eggs & milk, load compost, cook/eat Tamil recipes, **Water All**, **Harvest All**, **Next Day** sleep, **Wait +3h**, **Weather cycler**, and **Tractor toggle**.
+- **Smart One-Tap Farming:** Tapping `USE` on any crop plot runs the natural next step (plough → plant → water → compost → harvest).
+- **Live Populated Village & All 12 Guided Missions:** Roads, Tea Kadai steam, 4 Vaara Santhai stalls, Mariamman Koil & festival serial lights, Kollan forge, Classic Cruiser Bike, Oor School, green town bus, Aaru river & Ayyanar shrine, 24 palm trees, circling birds, golden dust motes, 6 villagers, cows/goats/chickens, golden quest beacon, NPC `!` markers, and 3-seal Check-Dam finale.
+- **Original / Copyright-Free IP Audit:** See `LICENSE_AND_IP.md` (zero third-party trademarks, brands, copyrighted models, or sampled audio).
 
 ## Controls
 
-- **Mobile / Android:** Floating left-half Touch Joystick (drag past 85% to sprint), right-half drag camera look, bottom-right action buttons (`USE`, `ATK`, `PARRY`, `JUMP`, `Q`, `FLASH`, `SNEAK`), top-right `Menu` button for Notebook/Save/Language/FPS cap.
-- **PC:** `WASD` move, `Shift` sprint, `C` crouch, `E` interact, `LMB` Silambam attack/hold thrust, `RMB` Kattu parry/block, `Space` jump (dodge in combat; `Alt` dodge anytime), `Q` Chuzhal Veechu (or cycle seed bag outside combat), `F` Night Torch Flash / headlight toggle, `G` throw distraction stone (`Kal`), `Tab` Pause Notebook, `1-6` Hotbar.
+- **Mobile / Android:** Floating left-half Touch Joystick (drag past 85% to sprint), right-half drag camera look, `FARM` button for the 5-tab Farm Hub, `Menu` button for the 5-tab Notebook/Save/Language/FPS cap, and bottom-right action buttons (`USE`, `ATK`, `PARRY`, `JUMP`, `Q`, `FLASH`, `SNEAK`).
+- **PC:** `WASD` move/steer tractor, `Shift` sprint, `C` crouch, `E` interact/mount tractor, `LMB` Silambam attack/hold thrust, `RMB` parry/block, `Space` jump (dodge in combat; `Alt` dodge anytime), `Q` Chuzhal Veechu (or cycle seed outside combat), `F` headlight/Night Torch Flash, `G` throw distraction stone (`Kal`), `Tab` Pause Notebook, `1-6` Hotbar.
 
-## How to Open, Run & Export
+## Open, Run & Export
 
 1. Open `marutham_mvp/project.godot` in **Godot 4.3.stable**.
-2. Press **F5** to launch into the Main Menu (`scenes/main_menu.tscn`).
-3. To re-export crops after editing `tools/crops_balance.csv`:
-   ```bash
-   python3 tools/csv_to_crops_json.py --strict
-   ```
-4. To export the Android APK from CLI:
+2. Press **F5** to launch into `scenes/main_menu.tscn`.
+3. Export signed Android APK:
    ```bash
    godot --headless --path . --export-release "Android" builds/marutham_arm64.apk
-   ```
-5. Install on an Android (`arm64-v8a`) phone by transferring `builds/marutham_arm64.apk` and tapping to install (enable *Install unknown apps*), or via:
-   ```bash
-   adb install -r builds/marutham_arm64.apk
    ```

@@ -382,7 +382,7 @@ func _build_muthu_mechanic_and_bullet() -> void:
 	add_child(root)
 	_box(root, Vector3(4.6, 2.7, 3.6), Vector3(2.2, 1.35, -1.6), _mats["wall_cream"], Vector3.ZERO, true)
 	_box(root, Vector3(5.2, 0.18, 4.2), Vector3(2.2, 2.78, -1.6), _mats["teal"])
-	# Iconic parked Royal Bullet bike!
+	# Classic Cruiser Village Bike (original design)
 	var bike := Node3D.new()
 	bike.position = Vector3(-0.6, 0, 0.4)
 	bike.rotation_degrees.y = -35.0

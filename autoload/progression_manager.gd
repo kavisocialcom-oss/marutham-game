@@ -29,8 +29,8 @@ const IRRIGATION_LADDER: Array = [
 
 const VEHICLE_LADDER: Array = [
 	{"label": "Old Cycle", "cost_inr": 0},
-	{"label": "Tuned Bullet Bike", "cost_inr": 16000},
-	{"label": "Farm Tractor + Trailer", "cost_inr": 65000}
+	{"label": "Tuned Cruiser Bike", "cost_inr": 16000},
+	{"label": "Marutham Tractor + Trailer", "cost_inr": 65000}
 ]
 
 const ACRE_CLEAR_COSTS: Dictionary = {

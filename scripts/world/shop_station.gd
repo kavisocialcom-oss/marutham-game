@@ -11,6 +11,9 @@ func get_interact_label() -> String:
 func interact(_player: Node3D) -> void:
 	if target_panel == null:
 		return
+	if target_panel is FarmSimUI:
+		(target_panel as FarmSimUI).open_panel(0)
+		return
 	target_panel.visible = true
 	if not OS.has_feature("mobile"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

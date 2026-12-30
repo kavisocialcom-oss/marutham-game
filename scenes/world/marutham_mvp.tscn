@@ -30,6 +30,8 @@
 [ext_resource type="Script" path="res://scripts/world/village_decorator.gd" id="28_vd"]
 [ext_resource type="Script" path="res://scripts/world/village_ambient_ai.gd" id="29_va"]
 [ext_resource type="Script" path="res://scripts/world/live_mission_director.gd" id="30_lm"]
+[ext_resource type="Script" path="res://scripts/farming/farm_expansion_builder.gd" id="31_fe"]
+[ext_resource type="PackedScene" path="res://ui/farm_sim_panel.tscn" id="32_fp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.478, 0.58, 0.639, 1)
@@ -639,6 +641,12 @@ santhai_market = NodePath("../../Managers/SanthaiMarket")
 kollan_shop = NodePath("../../Managers/KollanUpgradeShop")
 player_combat = NodePath("../../Kathir/SilambamCombat")
 
+[node name="FarmSimPanel" parent="UI" node_paths=PackedStringArray("santhai_market", "livestock", "cooking", "player_combat") instance=ExtResource("32_fp")]
+santhai_market = NodePath("../../Managers/SanthaiMarket")
+livestock = NodePath("../../Managers/LivestockManager")
+cooking = NodePath("../../Managers/CookingStation")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
 [node name="EndingScreen" parent="UI" instance=ExtResource("26_es")]
 
 [node name="TouchControls" parent="UI" instance=ExtResource("27_tc")]
@@ -648,6 +656,13 @@ script = ExtResource("28_vd")
 
 [node name="VillageAmbientAI" type="Node3D" parent="."]
 script = ExtResource("29_va")
+
+[node name="FarmExpansionBuilder" type="Node3D" parent="." node_paths=PackedStringArray("farm_sim_ui", "livestock", "player")]
+script = ExtResource("31_fe")
+crop_plot_scene = ExtResource("6_plot")
+farm_sim_ui = NodePath("../UI/FarmSimPanel")
+livestock = NodePath("../Managers/LivestockManager")
+player = NodePath("../Kathir")
 
 [node name="LiveMissionDirector" type="Node3D" parent="." node_paths=PackedStringArray("world_bootstrap", "player", "hud", "dialogue_runner", "kanmoi_water_mesh", "santhai_market", "cooking_station")]
 script = ExtResource("30_lm")
@@ -661,3 +676,4 @@ cooking_station = NodePath("../Managers/CookingStation")
 
 [editable path="UI/HUD"]
 [connection signal="pressed" from="UI/HUD/PauseButton" to="UI/PauseNotebook" method="set_open" binds= [true]]
+[connection signal="pressed" from="UI/HUD/FarmButton" to="UI/FarmSimPanel" method="open_panel" binds= [0]]

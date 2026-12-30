@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/farm_sim_ui.gd" id="1_fs"]
+
+[node name="FarmSimPanel" type="Control" node_paths=PackedStringArray("tabs", "header_stats_label", "close_button")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fs")
+tabs = NodePath("Center/Panel/VBox/TabContainer")
+header_stats_label = NodePath("Center/Panel/VBox/StatsBar")
+close_button = NodePath("Center/Panel/VBox/Header/CloseBtn")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(880, 520)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Panel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "MARUTHAM FARM HUB"
+
+[node name="CloseBtn" type="Button" parent="Center/Panel/VBox/Header"]
+custom_minimum_size = Vector2(90, 40)
+layout_mode = 2
+text = "Close"
+
+[node name="StatsBar" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63, 0.9, 0.58, 1)
+theme_override_font_sizes/font_size = 15
+text = "INR 500 | Day 1 | Plots: 24"
+
+[node name="TabContainer" type="TabContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3

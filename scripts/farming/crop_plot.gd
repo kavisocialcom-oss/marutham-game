@@ -72,6 +72,37 @@ func interact(tool_id: String, selected_crop_data: Dictionary = {}) -> bool:
 				_handle_post_harvest()
 				crop_harvested.emit(finished_id, stars, value)
 				return true
+	# Smart farming UX fallback: tapping USE on a plot automatically performs the natural next step
+	match state:
+		State.EMPTY:
+			state = State.PLOUGHED
+			_refresh_visuals()
+			state_changed.emit(plot_id, state)
+			GameState.emit_toast("Ploughed %s" % plot_id)
+			return true
+		State.PLOUGHED:
+			var chosen: Dictionary = selected_crop_data
+			if chosen.is_empty() or ProgressionManager.get_item_count("seed_" + str(chosen.get("id", ""))) <= 0:
+				for cid in DataLoader.crops_by_id.keys():
+					if ProgressionManager.get_item_count("seed_" + str(cid)) > 0:
+						chosen = DataLoader.crops_by_id[cid]
+						break
+			if not chosen.is_empty():
+				return interact("seed_bag", chosen)
+			GameState.emit_toast("Buy seeds in FARM menu!")
+			return false
+		State.GROWING:
+			if not watered_today:
+				return interact("water_can")
+			elif not compost_applied and ProgressionManager.get_item_count("organic_compost") > 0:
+				if ProgressionManager.remove_item("organic_compost", 1):
+					compost_applied = true
+					GameState.emit_toast("Organic Uram applied (+3★ chance)!")
+					return true
+			GameState.emit_toast("Watered! Sleep / Next Day to grow")
+			return false
+		State.READY:
+			return interact("aruvaal")
 	return false
 
 func advance_day(rained: bool, boar_hit_tonight: bool) -> void:
@@ -144,6 +175,21 @@ func _refresh_visuals() -> void:
 		plant_mesh.visible = state in [State.GROWING, State.READY]
 		if state == State.GROWING:
 			var target: float = maxf(1.0, float(crop_data.get("growth_days", 2)))
-			plant_mesh.scale = Vector3.ONE * clampf(float(days_grown) / target, 0.25, 0.9)
+			var ratio: float = clampf(float(days_grown) / target, 0.25, 0.9)
+			plant_mesh.scale = Vector3(0.75 + ratio * 0.25, ratio * 1.1, 0.75 + ratio * 0.25)
 		elif state == State.READY:
-			plant_mesh.scale = Vector3.ONE
+			plant_mesh.scale = Vector3(1.12, 1.35 if crop_id in ["nel", "karumbu", "vaazhai"] else 1.08, 1.12)
+		var pmat := StandardMaterial3D.new()
+		if state == State.READY:
+			var ripe_colors: Dictionary = {
+				"kambu": "#E8B944", "cholam": "#D99F38", "malli": "#F7F4E8",
+				"nilakkadalai": "#7D9E3A", "thakkali": "#D93B2B", "vaazhai": "#E6CF2E",
+				"nel": "#E3C54B", "karumbu": "#6FB84B"
+			}
+			pmat.albedo_color = Color(str(ripe_colors.get(crop_id, "#E8B944")))
+			pmat.emission_enabled = true
+			pmat.emission = pmat.albedo_color
+			pmat.emission_energy_multiplier = 0.25
+		else:
+			pmat.albedo_color = Color("#3A7D2C")
+		plant_mesh.set_surface_override_material(0, pmat)
