@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "currency": "INR",
+  "crops": [
+    {
+      "id": "kambu",
+      "name": {
+        "tanglish": "Kambu",
+        "en": "Pearl Millet",
+        "ta_unicode_slot": "கம்பு"
+      },
+      "tier": 1,
+      "unlock_act": 1,
+      "seed_cost_inr": 80,
+      "base_yield_inr": 220,
+      "growth_days": 2,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "low",
+      "best_season": "kodai",
+      "thiruvizha_spike_mult": 1.0,
+      "mesh_path": "res://assets/models/nature/crop_kambu.glb"
+    },
+    {
+      "id": "cholam",
+      "name": {
+        "tanglish": "Cholam",
+        "en": "Sorghum",
+        "ta_unicode_slot": "சோளம்"
+      },
+      "tier": 1,
+      "unlock_act": 1,
+      "seed_cost_inr": 80,
+      "base_yield_inr": 220,
+      "growth_days": 2,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "low",
+      "best_season": "kodai",
+      "thiruvizha_spike_mult": 1.0,
+      "mesh_path": "res://assets/models/nature/crop_cholam.glb"
+    },
+    {
+      "id": "malli",
+      "name": {
+        "tanglish": "Malli Poo",
+        "en": "Jasmine",
+        "ta_unicode_slot": "மல்லிகைப்பூ"
+      },
+      "tier": 1,
+      "unlock_act": 1,
+      "seed_cost_inr": 120,
+      "base_yield_inr": 360,
+      "growth_days": 3,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "low_med",
+      "best_season": "panikkaalam",
+      "thiruvizha_spike_mult": 1.35,
+      "mesh_path": "res://assets/models/nature/crop_malli.glb"
+    },
+    {
+      "id": "nilakkadalai",
+      "name": {
+        "tanglish": "Nilakkadalai",
+        "en": "Groundnut",
+        "ta_unicode_slot": "நிலக்கடலை"
+      },
+      "tier": 1,
+      "unlock_act": 1,
+      "seed_cost_inr": 150,
+      "base_yield_inr": 420,
+      "growth_days": 3,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "low",
+      "best_season": "kodai",
+      "thiruvizha_spike_mult": 1.0,
+      "mesh_path": "res://assets/models/nature/crop_groundnut.glb"
+    },
+    {
+      "id": "thakkali",
+      "name": {
+        "tanglish": "Thakkali",
+        "en": "Tomato",
+        "ta_unicode_slot": "தக்காளி"
+      },
+      "tier": 2,
+      "unlock_act": 2,
+      "seed_cost_inr": 250,
+      "base_yield_inr": 300,
+      "growth_days": 4,
+      "max_regrows": 2,
+      "regrow_days": 2,
+      "water_need": "medium",
+      "best_season": "panikkaalam",
+      "thiruvizha_spike_mult": 1.15,
+      "mesh_path": "res://assets/models/nature/crop_thakkali.glb"
+    },
+    {
+      "id": "vaazhai",
+      "name": {
+        "tanglish": "Vaazhai",
+        "en": "Banana",
+        "ta_unicode_slot": "வாழை"
+      },
+      "tier": 2,
+      "unlock_act": 2,
+      "seed_cost_inr": 450,
+      "base_yield_inr": 1250,
+      "growth_days": 6,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "med_high",
+      "best_season": "mazhai",
+      "thiruvizha_spike_mult": 1.35,
+      "mesh_path": "res://assets/models/nature/crop_vaazhai.glb"
+    },
+    {
+      "id": "nel",
+      "name": {
+        "tanglish": "Nel",
+        "en": "Paddy",
+        "ta_unicode_slot": "நெல்"
+      },
+      "tier": 3,
+      "unlock_act": 3,
+      "seed_cost_inr": 500,
+      "base_yield_inr": 1750,
+      "growth_days": 7,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "high",
+      "best_season": "mazhai",
+      "thiruvizha_spike_mult": 1.2,
+      "mesh_path": "res://assets/models/nature/crop_nel.glb"
+    },
+    {
+      "id": "karumbu",
+      "name": {
+        "tanglish": "Karumbu",
+        "en": "Sugarcane",
+        "ta_unicode_slot": "கரும்பு"
+      },
+      "tier": 3,
+      "unlock_act": 3,
+      "seed_cost_inr": 700,
+      "base_yield_inr": 2800,
+      "growth_days": 10,
+      "max_regrows": 0,
+      "regrow_days": 0,
+      "water_need": "high",
+      "best_season": "panikkaalam",
+      "thiruvizha_spike_mult": 1.4,
+      "mesh_path": "res://assets/models/nature/crop_karumbu.glb"
+    }
+  ]
+}

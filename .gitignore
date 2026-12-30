@@ -1,0 +1,9 @@
+.godot/
+*.import
+export_presets.cfg
+builds/
+*.apk
+*.aab
+*.keystore
+*.tmp
+__pycache__/

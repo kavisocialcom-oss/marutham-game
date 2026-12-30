@@ -1,0 +1,275 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_sync.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/hotbar_ui.gd" id="2_hb"]
+[ext_resource type="Script" path="res://scripts/ui/minimap_radar.gd" id="3_mm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map"]
+bg_color = Color(0.129, 0.106, 0.086, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.784, 0.616, 0.329, 1)
+corner_radius_top_left = 84
+corner_radius_top_right = 84
+corner_radius_bottom_right = 84
+corner_radius_bottom_left = 84
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp"]
+bg_color = Color(0.72, 0.16, 0.18, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="Control" node_paths=PackedStringArray("health_bar", "stamina_bar", "veeram_bar", "respect_toast_panel", "respect_toast_label", "clock_label", "day_phase_label", "weather_label", "santhai_badge", "cash_label", "heat_warning_icon", "objective_label", "interact_prompt_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+health_bar = NodePath("TopLeft/HealthBar")
+stamina_bar = NodePath("TopLeft/StaminaBar")
+veeram_bar = NodePath("TopLeft/VeeramBar")
+respect_toast_panel = NodePath("TopLeft/RespectToastPanel")
+respect_toast_label = NodePath("TopLeft/RespectToastPanel/RespectToastLabel")
+clock_label = NodePath("TopRight/ClockLabel")
+day_phase_label = NodePath("TopRight/DayPhaseLabel")
+weather_label = NodePath("TopRight/WeatherLabel")
+santhai_badge = NodePath("TopRight/SanthaiBadge")
+cash_label = NodePath("TopRight/CashLabel")
+heat_warning_icon = NodePath("TopRight/HeatWarningIcon")
+objective_label = NodePath("ObjectivePanel/ObjectiveLabel")
+interact_prompt_label = NodePath("InteractPromptLabel")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 260.0
+offset_bottom = 160.0
+theme_override_constants/separation = 6
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeft"]
+custom_minimum_size = Vector2(220, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="TopLeft"]
+custom_minimum_size = Vector2(190, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="VeeramBar" type="ProgressBar" parent="TopLeft"]
+visible = false
+custom_minimum_size = Vector2(190, 12)
+layout_mode = 2
+value = 0.0
+show_percentage = false
+
+[node name="RespectToastPanel" type="PanelContainer" parent="TopLeft"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="RespectToastLabel" type="Label" parent="TopLeft/RespectToastPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "+5 Nambikkai"
+
+[node name="TopRight" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 160.0
+grow_horizontal = 0
+theme_override_constants/separation = 3
+
+[node name="ClockLabel" type="Label" parent="TopRight"]
+layout_mode = 2
+text = "Wed • Day 1  06:00 AM"
+horizontal_alignment = 2
+
+[node name="DayPhaseLabel" type="Label" parent="TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784, 0.616, 0.329, 1)
+text = "Kaalai"
+horizontal_alignment = 2
+
+[node name="WeatherLabel" type="Label" parent="TopRight"]
+layout_mode = 2
+text = "Clear"
+horizontal_alignment = 2
+
+[node name="CashLabel" type="Label" parent="TopRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "INR 500"
+horizontal_alignment = 2
+
+[node name="SanthaiBadge" type="Label" parent="TopRight"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.75, 0.35, 1)
+text = "● Vaara Santhai OPEN"
+horizontal_alignment = 2
+
+[node name="HeatWarningIcon" type="Label" parent="TopRight"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.2, 1)
+text = "☀ High Heat (+22% drain)"
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -110.0
+offset_top = 162.0
+offset_right = -18.0
+offset_bottom = 198.0
+grow_horizontal = 0
+text = "Menu"
+
+[node name="ObjectivePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -36.0
+offset_right = -18.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Pazhaya Vaasal"
+horizontal_alignment = 2
+
+[node name="InteractPromptLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 56.0
+offset_right = 180.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+text = "[E] Interact"
+horizontal_alignment = 1
+
+[node name="MiniMapRoot" type="Panel" parent="."]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -196.0
+offset_right = 186.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_map")
+
+[node name="RadarOverlay" type="Control" parent="MiniMapRoot" node_paths=PackedStringArray("zone_label")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_mm")
+zone_label = NodePath("../../ZoneLabel")
+
+[node name="ZoneLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -26.0
+offset_right = 186.0
+offset_bottom = -2.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.784, 0.616, 0.329, 1)
+theme_override_font_sizes/font_size = 13
+text = "Vivasaya Paguthi"
+horizontal_alignment = 1
+
+[node name="HotbarUI" type="HBoxContainer" parent="." node_paths=PackedStringArray("slot_buttons")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -62.0
+offset_right = 330.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 1
+script = ExtResource("2_hb")
+slot_buttons = [NodePath("Slot1"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5"), NodePath("Slot6")]
+
+[node name="Slot1" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1. Manvetti"
+
+[node name="Slot2" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "2. Aruvaal"
+
+[node name="Slot3" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "3. Water"
+
+[node name="Slot4" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "4. Seed"
+
+[node name="Slot5" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "5. Silambam"
+
+[node name="Slot6" type="Button" parent="HotbarUI"]
+custom_minimum_size = Vector2(102, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "6. Koozh"

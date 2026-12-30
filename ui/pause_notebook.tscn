@@ -1,0 +1,141 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_notebook_ui.gd" id="1_pn"]
+
+[node name="PauseNotebook" type="Control" node_paths=PackedStringArray("tab_container", "map_summary_label", "petti_label", "thiran_label", "nambikkai_label", "diary_label", "lang_button", "save_button", "close_button", "fps_button")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pn")
+tab_container = NodePath("Center/Panel/VBox/TabContainer")
+map_summary_label = NodePath("Center/Panel/VBox/TabContainer/Map/MapSummaryLabel")
+petti_label = NodePath("Center/Panel/VBox/TabContainer/Petti/PettiLabel")
+thiran_label = NodePath("Center/Panel/VBox/TabContainer/Thiran/ThiranLabel")
+nambikkai_label = NodePath("Center/Panel/VBox/TabContainer/Nambikkai/NambikkaiLabel")
+diary_label = NodePath("Center/Panel/VBox/TabContainer/Diary/DiaryLabel")
+lang_button = NodePath("Center/Panel/VBox/TopBar/LangBtn")
+save_button = NodePath("Center/Panel/VBox/TopBar/SaveBtn")
+close_button = NodePath("Center/Panel/VBox/TopBar/CloseBtn")
+fps_button = NodePath("Center/Panel/VBox/TopBar/FpsBtn")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(780, 480)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Panel/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "MARUTHAM NOTEBOOK"
+
+[node name="LangBtn" type="Button" parent="Center/Panel/VBox/TopBar"]
+layout_mode = 2
+text = "Lang: Tanglish"
+
+[node name="SaveBtn" type="Button" parent="Center/Panel/VBox/TopBar"]
+layout_mode = 2
+text = "Save"
+
+[node name="FpsBtn" type="Button" parent="Center/Panel/VBox/TopBar"]
+layout_mode = 2
+text = "FPS Cap: 60"
+
+[node name="CloseBtn" type="Button" parent="Center/Panel/VBox/TopBar"]
+layout_mode = 2
+text = "Close"
+
+[node name="TabContainer" type="TabContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Map" type="VBoxContainer" parent="Center/Panel/VBox/TabContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapSummaryLabel" type="Label" parent="Center/Panel/VBox/TabContainer/Map"]
+layout_mode = 2
+text = "Map Summary"
+autowrap_mode = 2
+
+[node name="TravelBusBtn" type="Button" parent="Center/Panel/VBox/TabContainer/Map"]
+layout_mode = 2
+text = "Fast Travel → Oor Bus Stand"
+
+[node name="TravelFarmBtn" type="Button" parent="Center/Panel/VBox/TabContainer/Map"]
+layout_mode = 2
+text = "Fast Travel → Vivasaya Paguthi (Farm)"
+
+[node name="TravelDamBtn" type="Button" parent="Center/Panel/VBox/TabContainer/Map"]
+layout_mode = 2
+text = "Fast Travel → Kanmoi & Check-Dam"
+
+[node name="Petti" type="MarginContainer" parent="Center/Panel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="PettiLabel" type="Label" parent="Center/Panel/VBox/TabContainer/Petti"]
+layout_mode = 2
+text = "Inventory"
+autowrap_mode = 2
+
+[node name="Thiran" type="MarginContainer" parent="Center/Panel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ThiranLabel" type="Label" parent="Center/Panel/VBox/TabContainer/Thiran"]
+layout_mode = 2
+text = "Skills"
+autowrap_mode = 2
+
+[node name="Nambikkai" type="MarginContainer" parent="Center/Panel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="NambikkaiLabel" type="Label" parent="Center/Panel/VBox/TabContainer/Nambikkai"]
+layout_mode = 2
+text = "Respect & Bonds"
+autowrap_mode = 2
+
+[node name="Diary" type="MarginContainer" parent="Center/Panel/VBox/TabContainer"]
+visible = false
+layout_mode = 2
+
+[node name="DiaryLabel" type="Label" parent="Center/Panel/VBox/TabContainer/Diary"]
+layout_mode = 2
+text = "Diary"
+autowrap_mode = 2
+
+[connection signal="pressed" from="Center/Panel/VBox/TabContainer/Map/TravelBusBtn" to="." method="trigger_fast_travel" binds= ["oor_bus_stand"]]
+[connection signal="pressed" from="Center/Panel/VBox/TabContainer/Map/TravelFarmBtn" to="." method="trigger_fast_travel" binds= ["vivasaya_paguthi"]]
+[connection signal="pressed" from="Center/Panel/VBox/TabContainer/Map/TravelDamBtn" to="." method="trigger_fast_travel" binds= ["north_check_dam"]]

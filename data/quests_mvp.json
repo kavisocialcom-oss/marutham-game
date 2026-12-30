@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "main_missions": [
+    {"id": "pazhaya_vaasal", "act": 1, "title": "Pazhaya Vaasal", "zone": "Vivasaya Paguthi", "respect_reward": 5, "next_quest": "tea_kadai_ragasiyam"},
+    {"id": "tea_kadai_ragasiyam", "act": 1, "title": "Tea Kadai Ragasiyam", "zone": "Oor Maiyam", "respect_reward": 5, "next_quest": "muthal_aruvadai"},
+    {"id": "muthal_aruvadai", "act": 1, "title": "Muthal Aruvadai", "zone": "Vaara Santhai", "respect_reward": 8, "next_quest": "pettiyin_ragasiyam"},
+    {"id": "pettiyin_ragasiyam", "act": 1, "title": "Pettiyin Ragasiyam", "zone": "Vivasaya Paguthi", "sets_flag": "madai_map_found", "respect_reward": 6, "next_quest": "rathiri_kaaval"},
+    {"id": "rathiri_kaaval", "act": 2, "title": "Rathiri Kaaval", "zone": "Vivasaya Paguthi", "respect_reward": 6, "next_quest": "manal_thirudargal"},
+    {"id": "manal_thirudargal", "act": 2, "title": "Manal Thirudargal", "zone": "Aaru & Highway", "sets_flag": "found_sand_yard", "respect_reward": 8, "next_quest": "zamindar_bungalow_marmam"},
+    {"id": "zamindar_bungalow_marmam", "act": 2, "title": "Zamindar Bungalow Marmam", "zone": "Ayyanar Kaadu", "respect_reward": 8, "next_quest": "neruppu_vaithavan"},
+    {"id": "neruppu_vaithavan", "act": 2, "title": "Neruppu Vaithavan", "zone": "Vivasaya Paguthi", "respect_reward": 10, "next_quest": "madai_thirappu"},
+    {"id": "madai_thirappu", "act": 2, "title": "Madai Thirappu", "zone": "North Check-Dam", "sets_flag": "agreement_papers_stolen", "respect_reward": 10, "next_quest": "panchayat_theerppu"},
+    {"id": "panchayat_theerppu", "act": 3, "title": "Panchayat Theerppu", "zone": "Panchayat Mandapam", "respect_reward": 8, "next_quest": "thiruvizha_kalavaram"},
+    {"id": "thiruvizha_kalavaram", "act": 3, "title": "Thiruvizha Kalavaram", "zone": "Mariamman Koil to Dam", "respect_reward": 10, "next_quest": "pachai_marutham"},
+    {"id": "pachai_marutham", "act": 3, "title": "Pachai Marutham", "zone": "Marutham Periya Kanmoi", "respect_reward": 15, "next_quest": "POST_GAME"}
+  ],
+  "side_quests": [
+    {"id": "aalamarathu_pei", "title": "Aalamarathu Pei", "zone": "East Forest Road", "cash_inr": 1500, "respect_reward": 8},
+    {"id": "kaanaama_pona_pasu", "title": "Kaanaama Pona Pasu", "zone": "Ayyanar Kaadu", "respect_reward": 12, "perk": "free_daily_milk"},
+    {"id": "kollan_saval", "title": "Kollan-oda Saval", "zone": "Kollan Pattarai", "sets_flag": "kollan_saval_completed", "respect_reward": 10},
+    {"id": "rekla_champion", "title": "Rekla Race Champion", "zone": "South Mud Track", "cash_inr": 3000, "respect_reward": 10},
+    {"id": "meenakshi_pallikoodam", "title": "Meenakshi-yin Pallikoodam", "zone": "Oor School", "respect_reward": 15},
+    {"id": "paatti_samayal", "title": "Paatti-yin Ragasiya Samayal", "zone": "Oor Maiyam", "sets_flag": "paatti_recipe_unlocked", "respect_reward": 8}
+  ]
+}

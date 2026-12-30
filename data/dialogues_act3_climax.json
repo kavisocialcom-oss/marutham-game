@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "act3_panchayat_climax",
+  "nodes": [
+    {
+      "id": "panchayat_open",
+      "speaker": "Singaram",
+      "mood": "smug",
+      "text": {
+        "tanglish": "Vanakkam Oor Thalaivare! Oorula mazhai illa... corporate company nalla vilai kodukkum. Ivan town-la irunthu vanthu en mela pazhi poduraan!",
+        "en": "Greetings Elder! There's no rain... the corporate firm offers fair money. This boy just arrived from town to blame me!",
+        "ta_unicode_slot": "வணக்கம் ஊர் தலைவரே! ஊருல மழை இல்ல... கார்ப்பரேட் கம்பெனி நல்ல விலை கொடுக்கும். இவன் டவுன்ல இருந்து வந்து என் மேல பழி போடுறான்!"
+      },
+      "choices": [
+        {
+          "id": "present_proof",
+          "label": {
+            "tanglish": "Kalvettu map-um corporate agreement papers-um kaattu.",
+            "en": "Present the kalvettu map and stolen corporate papers.",
+            "ta_unicode_slot": "கல்வெட்டு மேப்பையும் கார்ப்பரேட் ஒப்பந்தப் பேப்பரையும் காட்டு."
+          },
+          "next": "panchayat_high",
+          "conditions": {"respect_min": 81}
+        },
+        {
+          "id": "present_proof_mid",
+          "label": {
+            "tanglish": "Evidence kaatti oor makkala convince pannu.",
+            "en": "Show evidence and persuade the villagers.",
+            "ta_unicode_slot": "ஆதாரத்தைக் காட்டி ஊர் மக்களை நம்ப வை."
+          },
+          "next": "panchayat_mid",
+          "conditions": {"respect_min": 41, "respect_max": 80}
+        },
+        {
+          "id": "present_proof_low",
+          "label": {
+            "tanglish": "Evidence kaattu (Kammi Nambikkai).",
+            "en": "Present evidence (Low Village Respect).",
+            "ta_unicode_slot": "ஆதாரத்தைக் காட்டு (குறைந்த நம்பிக்கை)."
+          },
+          "next": "panchayat_low",
+          "conditions": {"respect_max": 40}
+        }
+      ]
+    },
+    {
+      "id": "panchayat_high",
+      "speaker": "Vellaiyan",
+      "mood": "proud",
+      "text": {
+        "tanglish": "Thalaivare, Kathiru namma kooda manna kilari ninnirukkan! Avan sollurathu unmai — inime oru adi nilam kooda vikka koodathu!",
+        "en": "Elder, Kathir worked our soil beside us! Every word is true — not one foot of land gets sold!",
+        "ta_unicode_slot": "தலைவரே, கதிரு நம்ம கூட மண்ணைக் கிளறி நின்னிருக்கான்! அவன் சொல்லுறது உண்மை — இனிமே ஒரு அடி நிலம் கூட விக்கக் கூடாது!"
+      },
+      "effects": {"set_flag": "panchayat_high_allies", "complete_quest": "panchayat_theerppu"},
+      "choices": [],
+      "next": "singaram_threat"
+    },
+    {
+      "id": "panchayat_mid",
+      "speaker": "Meenakshi",
+      "mood": "firm",
+      "text": {
+        "tanglish": "Kalvettu alavum check-dam kaiyezhuthum match aaguthu Thalaivare! Naalai dam gate-a poi paarpom!",
+        "en": "The inscription measurements match the check-dam signature, Elder! Let us inspect the gate tomorrow!",
+        "ta_unicode_slot": "கல்வெட்டு அளவும் செக்-டேம் கையெழுத்தும் பொருந்துது தலைவரே! நாளை டேம் கேட்டைப் போய்ப் பார்ப்போம்!"
+      },
+      "effects": {"set_flag": "panchayat_mid_allies", "complete_quest": "panchayat_theerppu"},
+      "choices": [],
+      "next": "singaram_threat"
+    },
+    {
+      "id": "panchayat_low",
+      "speaker": "Singaram",
+      "mood": "mocking",
+      "text": {
+        "tanglish": "Paathengala? Evano xerox eduthu vanthuttaa nambiduvingala? Naalai Thiruvizha rathiri paakkalam!",
+        "en": "See? Would you believe a stranger's photocopies? Let's see tomorrow night during Thiruvizha!",
+        "ta_unicode_slot": "பாத்தீங்களா? எவனோ ஜெராக்ஸ் எடுத்து வந்துட்டா நம்பிடுவீங்களா? நாளை திருவிழா ராத்திரி பார்க்கலாம்!"
+      },
+      "effects": {"set_flag": "panchayat_low_allies", "complete_quest": "panchayat_theerppu"},
+      "choices": [],
+      "next": "singaram_threat"
+    },
+    {
+      "id": "singaram_threat",
+      "speaker": "Oor Thalaivar",
+      "mood": "determined",
+      "text": {
+        "tanglish": "Naalai Mariamman Thiruvizha rathiri muzhu oorum onnu seruthu — pachai Marutham-kaga madai-ya thirappom!",
+        "en": "Tomorrow on Mariamman Thiruvizha night, the village stands together — we open the sluice for a green Marutham!",
+        "ta_unicode_slot": "நாளை மாரியம்மன் திருவிழா ராத்திரி முழு ஊரும் ஒண்ணு சேருது — பச்சை மருதத்துக்காக மடையைத் திறப்போம்!"
+      },
+      "effects": {"set_flag": "thiruvizha_upcoming"},
+      "choices": [],
+      "next": "END"
+    },
+    {
+      "id": "madai_breach_complete",
+      "speaker": "Vellaiyan",
+      "mood": "emotional",
+      "text": {
+        "tanglish": "Rendu varushama kaathirundha vaasam da... mannu vaasam illa — Marutham vaasam!",
+        "en": "Two years waiting for this scent... not just soil — the scent of Marutham!",
+        "ta_unicode_slot": "ரெண்டு வருஷமா காத்திருந்த வாசம் டா... மண்ணு வாசம் இல்ல — மருதம் வாசம்!"
+      },
+      "effects": {"complete_quest": "pachai_marutham"},
+      "choices": [],
+      "next": "END"
+    }
+  ]
+}

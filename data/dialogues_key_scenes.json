@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "key_branch_scenes",
+  "nodes": [
+    {
+      "id": "muthu_porch_01",
+      "speaker": "Muthu",
+      "mood": "grinning",
+      "text": {
+        "tanglish": "Dei! City hair-cut ellam pottu cinema hero maari vanthurukka! Un paattan motor-a oil pottu vachirukken — first manvettiya eduthu gate clear pannuvom, vaa!",
+        "en": "Whoa! Showing up with a city haircut like a movie hero! I've kept your grandfather's pump oiled — grab that hoe and let's clear the gate!",
+        "ta_unicode_slot": "டேய்! சிட்டி ஹேர்-கட் எல்லாம் போட்டு சினிமா ஹீரோ மாதிரி வந்திருக்க! உன் பாட்டன் மோட்டாரை ஆயில் போட்டு வச்சிருக்கேன் — முதல்ல மண்வெட்டியை எடுத்து கேட் கிளியர் பண்ணுவோம், வா!"
+      },
+      "effects": {"set_flag": "met_muthu", "bond_npc": "muthu", "bond_delta": 1},
+      "choices": [],
+      "next": "END"
+    },
+    {
+      "id": "singaram_buyout_warning",
+      "speaker": "Singaram",
+      "mood": "cold_smile",
+      "conditions": {"act_min": 2, "flag_not_set": "accepted_singaram_buyout"},
+      "text": {
+        "tanglish": "5-acre varanda manna vachu enna saathikka pora Kathiru? Intha cover-la irukkura kaasai eduthuttu town-ku thirumbi po... marakkaama yosichu sollu.",
+        "en": "What will you win with five dry acres, Kathir? Take this envelope and head back to town... think carefully before answering.",
+        "ta_unicode_slot": "5 ஏக்கர் வறண்ட மண்ணை வச்சு என்ன சாதிக்கப் போற கதிரு? இந்த கவர்ல இருக்கிற காசை எடுத்துக்கிட்டு டவுனுக்குத் திரும்பிப் போ... மறக்காம யோசிச்சு சொல்லு."
+      },
+      "choices": [
+        {
+          "id": "refuse_deal",
+          "label": {
+            "tanglish": "Paattan nilatha vikka maatten. Vazhi vidu.",
+            "en": "I won't sell my grandfather's land. Step aside.",
+            "ta_unicode_slot": "பாட்டன் நிலத்தை விக்க மாட்டேன். வழி விடு."
+          },
+          "next": "END",
+          "effects": {"respect_delta": 6}
+        },
+        {
+          "id": "accept_deal",
+          "label": {
+            "tanglish": "[Ending Lock] Cash vaangitu oorai vittu poren.",
+            "en": "[Locks Bad Ending] Accept buyout and leave Marutham.",
+            "ta_unicode_slot": "[முடிவு பூட்டு] காசு வாங்கிட்டு ஊரை விட்டுப் போறேன்."
+          },
+          "next": "END",
+          "effects": {"set_flag": "accepted_singaram_buyout", "respect_delta": -15, "cash_delta": 250000, "trigger_ending": true}
+        }
+      ]
+    }
+  ]
+}

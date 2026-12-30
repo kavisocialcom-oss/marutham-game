@@ -1,0 +1,141 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_joystick.gd" id="1_tj"]
+[ext_resource type="Script" path="res://scripts/ui/touch_action_button.gd" id="2_ab"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ring"]
+bg_color = Color(0.129, 0.106, 0.086, 0.35)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.784, 0.616, 0.329, 0.65)
+corner_radius_top_left = 70
+corner_radius_top_right = 70
+corner_radius_bottom_right = 70
+corner_radius_bottom_left = 70
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knob"]
+bg_color = Color(0.784, 0.616, 0.329, 0.8)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+
+[node name="TouchJoystick" type="Control" parent="." node_paths=PackedStringArray("base_ring", "knob")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tj")
+base_ring = NodePath("BaseRing")
+knob = NodePath("Knob")
+
+[node name="BaseRing" type="Panel" parent="TouchJoystick"]
+visible = false
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ring")
+
+[node name="Knob" type="Panel" parent="TouchJoystick"]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_knob")
+
+[node name="ActionCluster" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -270.0
+offset_right = -16.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="InteractBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 8.0
+offset_right = 188.0
+offset_bottom = 64.0
+text = "USE"
+script = ExtResource("2_ab")
+action_name = "interact"
+
+[node name="AttackBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 66.0
+offset_right = 286.0
+offset_bottom = 132.0
+text = "ATK"
+script = ExtResource("2_ab")
+action_name = "attack"
+
+[node name="ParryBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 74.0
+offset_right = 188.0
+offset_bottom = 130.0
+text = "PARRY"
+script = ExtResource("2_ab")
+action_name = "parry"
+
+[node name="DodgeBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 140.0
+offset_right = 286.0
+offset_bottom = 192.0
+text = "JUMP"
+script = ExtResource("2_ab")
+action_name = "dodge"
+
+[node name="ChuzhalBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 74.0
+offset_right = 92.0
+offset_bottom = 130.0
+text = "Q"
+script = ExtResource("2_ab")
+action_name = "chuzhal"
+
+[node name="TorchBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 140.0
+offset_right = 92.0
+offset_bottom = 192.0
+text = "FLASH"
+script = ExtResource("2_ab")
+action_name = "torch_flash"
+
+[node name="CrouchBtn" type="Button" parent="ActionCluster"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 140.0
+offset_right = 188.0
+offset_bottom = 192.0
+text = "SNEAK"
+script = ExtResource("2_ab")
+action_name = "crouch"

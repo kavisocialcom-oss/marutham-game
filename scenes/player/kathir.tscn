@@ -1,0 +1,138 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/kathir_controller.gd" id="1_kc"]
+[ext_resource type="Script" path="res://scripts/combat/silambam_combat.gd" id="2_sc"]
+[ext_resource type="Script" path="res://scripts/player/interaction_ray.gd" id="3_ir"]
+[ext_resource type="Script" path="res://scripts/world/distraction_thrower.gd" id="4_dt"]
+[ext_resource type="PackedScene" path="res://scenes/world/kal.tscn" id="5_kal"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k"]
+radius = 0.36
+height = 1.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shirt"]
+albedo_color = Color(0.92, 0.88, 0.78, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_shirt")
+radius = 0.32
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thundu"]
+albedo_color = Color(0.72, 0.16, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thundu"]
+material = SubResource("StandardMaterial3D_thundu")
+size = Vector3(0.18, 0.45, 0.52)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_staff"]
+albedo_color = Color(0.68, 0.49, 0.23, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_staff"]
+material = SubResource("StandardMaterial3D_staff")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.65
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_staff"]
+size = Vector3(1.1, 1.0, 2.0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_chuzhal"]
+radius = 2.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_torch"]
+size = Vector3(3.2, 2.0, 5.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.6
+
+[node name="Kathir" type="CharacterBody3D" node_paths=PackedStringArray("camera_pivot", "spring_arm", "combat", "interaction_sensor")]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_kc")
+camera_pivot = NodePath("CameraPivot")
+spring_arm = NodePath("CameraPivot/SpringArm3D")
+combat = NodePath("SilambamCombat")
+interaction_sensor = NodePath("InteractionSensor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_k")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="ThunduMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.18, 0)
+mesh = SubResource("BoxMesh_thundu")
+
+[node name="StaffMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0.94, 0.34, 0, -0.34, 0.94, 0, 0, 0, 1, -0.38, 0.9, -0.25)
+mesh = SubResource("CylinderMesh_staff")
+
+[node name="SilambamCombat" type="Node" parent="." node_paths=PackedStringArray("body", "staff_hitbox", "chuzhal_hitbox", "torch_cone")]
+script = ExtResource("2_sc")
+body = NodePath("..")
+staff_hitbox = NodePath("StaffHitbox")
+chuzhal_hitbox = NodePath("ChuzhalHitbox")
+torch_cone = NodePath("TorchCone")
+
+[node name="StaffHitbox" type="Area3D" parent="SilambamCombat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -1.2)
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SilambamCombat/StaffHitbox"]
+shape = SubResource("BoxShape3D_staff")
+
+[node name="ChuzhalHitbox" type="Area3D" parent="SilambamCombat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SilambamCombat/ChuzhalHitbox"]
+shape = SubResource("SphereShape3D_chuzhal")
+
+[node name="TorchCone" type="Area3D" parent="SilambamCombat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -2.8)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SilambamCombat/TorchCone"]
+shape = SubResource("BoxShape3D_torch")
+
+[node name="InteractionSensor" type="Node3D" parent="." node_paths=PackedStringArray("interact_area", "player_body")]
+script = ExtResource("3_ir")
+interact_area = NodePath("InteractArea")
+player_body = NodePath("..")
+
+[node name="InteractArea" type="Area3D" parent="InteractionSensor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.9)
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionSensor/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="DistractionThrower" type="Node3D" parent="." node_paths=PackedStringArray("player_body")]
+script = ExtResource("4_dt")
+kal_scene = ExtResource("5_kal")
+player_body = NodePath("..")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+collision_mask = 1
+spring_length = 4.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+far = 220.0

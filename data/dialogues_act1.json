@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "tea_kadai_intro",
+  "nodes": [
+    {
+      "id": "vellaiyan_01",
+      "speaker": "Vellaiyan",
+      "mood": "curious",
+      "conditions": {"act_min": 1, "flag_not_set": "met_vellaiyan"},
+      "text": {
+        "tanglish": "Aiyya... yaarupa nee? Kaalaila vandi erangi straight-ah inga varra. Town-la irunthu varra puthu officer-ah?",
+        "en": "Excuse me, young man... fresh off the morning bus and straight here? Are you a new officer from town?",
+        "ta_unicode_slot": "ஐயா... யாருப்பா நீ? காலையில வண்டி இறங்கி நேரா இங்க வர்ற. டவுன்ல இருந்து வர்ற புது அதிகாரியா?"
+      },
+      "choices": [
+        {
+          "id": "reply_kathir",
+          "label": {
+            "tanglish": "Illanga periyavare, naan Periyasamy paattan peran Kathir.",
+            "en": "No sir, I'm Kathir — Periyasamy's grandson.",
+            "ta_unicode_slot": "இல்லங்க பெரியவரே, நான் பெரியசாமி பாட்டன் பேரன் கதிர்."
+          },
+          "next": "vellaiyan_02",
+          "effects": {
+            "set_flag": "met_vellaiyan",
+            "respect_delta": 2,
+            "bond_npc": "vellaiyan",
+            "bond_delta": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "vellaiyan_02",
+      "speaker": "Vellaiyan",
+      "mood": "warm_sad",
+      "text": {
+        "tanglish": "Ada namma thambiya! Un paattan poittu moonu maasam aachu. Indha, sooda tea kudi — apram kizhakku theruvula Muthu kitta poitu vaa.",
+        "en": "Oh, it's our boy! It's been three months since your grandfather passed. Drink this hot tea — then check in with Muthu down the east lane.",
+        "ta_unicode_slot": "அட நம்ம தம்பியா! உன் பாட்டன் போயிட்டு மூணு மாசம் ஆச்சு. இந்தா, சூடா டீ குடி — அப்புறம் கிழக்குத் தெருவுல முத்து கிட்ட போயிட்டு வா."
+      },
+      "effects": {
+        "restore_stamina": 25,
+        "start_quest": "pazhaya_vaasal"
+      },
+      "choices": [],
+      "next": "END"
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_bootstrap.gd" id="1_wb"]
+[ext_resource type="Shader" path="res://shaders/kanmoi_water.gdshader" id="2_water"]
+[ext_resource type="Shader" path="res://shaders/stylized_foliage.gdshader" id="3_foliage"]
+[ext_resource type="Texture2D" path="res://assets/textures/foliage_leaf.png" id="4_leaf"]
+[ext_resource type="PackedScene" path="res://scenes/player/kathir.tscn" id="5_kathir"]
+[ext_resource type="PackedScene" path="res://scenes/world/crop_plot.tscn" id="6_plot"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc_base.tscn" id="7_npc"]
+[ext_resource type="PackedScene" path="res://scenes/threats/enemy_rowdy.tscn" id="8_rowdy"]
+[ext_resource type="PackedScene" path="res://scenes/threats/kaattu_panni.tscn" id="9_boar"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_runner.gd" id="10_dr"]
+[ext_resource type="Script" path="res://scripts/farming/livestock_and_compost.gd" id="11_lv"]
+[ext_resource type="Script" path="res://scripts/farming/cooking_station.gd" id="12_ck"]
+[ext_resource type="Script" path="res://scripts/economy/santhai_market.gd" id="13_sm"]
+[ext_resource type="Script" path="res://scripts/economy/kollan_upgrade_shop.gd" id="14_ks"]
+[ext_resource type="Script" path="res://scripts/world/npc_routine_controller.gd" id="15_nr"]
+[ext_resource type="Script" path="res://scripts/world/sleep_spot.gd" id="16_ss"]
+[ext_resource type="Script" path="res://scripts/world/gathering_and_fishing.gd" id="17_gf"]
+[ext_resource type="Script" path="res://scripts/world/zone_trigger.gd" id="18_zt"]
+[ext_resource type="Script" path="res://scripts/stealth/sand_lorry_tail.gd" id="19_lt"]
+[ext_resource type="Script" path="res://scripts/stealth/lorry_path_mover.gd" id="20_lm"]
+[ext_resource type="Script" path="res://scripts/world/shop_station.gd" id="21_sh"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="22_hud"]
+[ext_resource type="PackedScene" path="res://ui/dialogue_box.tscn" id="23_db"]
+[ext_resource type="PackedScene" path="res://ui/pause_notebook.tscn" id="24_pn"]
+[ext_resource type="PackedScene" path="res://ui/santhai_kollan_panel.tscn" id="25_sk"]
+[ext_resource type="PackedScene" path="res://ui/ending_screen.tscn" id="26_es"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="27_tc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.478, 0.58, 0.639, 1)
+sky_horizon_color = Color(0.89, 0.72, 0.54, 1)
+ground_bottom_color = Color(0.42, 0.25, 0.16, 1)
+ground_horizon_color = Color(0.757, 0.431, 0.271, 1)
+
+[sub_resource type="Sky" id="Sky_marutham"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_marutham"]
+background_mode = 2
+sky = SubResource("Sky_marutham")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 2
+fog_light_color = Color(0.72, 0.78, 0.82, 1)
+fog_density = 0.006
+
+[sub_resource type="BoxShape3D" id="WorldShape3D_ground"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="StandardMaterial3D" id="Mat_terracotta"]
+albedo_color = Color(0.757, 0.431, 0.271, 1)
+roughness = 0.94
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_terracotta")
+size = Vector2(220, 220)
+
+[sub_resource type="ShaderMaterial" id="Mat_kanmoi_water"]
+shader = ExtResource("2_water")
+shader_parameter/fill_amount = 0.0
+shader_parameter/ripple_speed = 0.9
+
+[sub_resource type="PlaneMesh" id="Mesh_kanmoi"]
+material = SubResource("Mat_kanmoi_water")
+size = Vector2(96, 46)
+
+[sub_resource type="ShaderMaterial" id="Mat_foliage"]
+shader = ExtResource("3_foliage")
+shader_parameter/albedo_tex = ExtResource("4_leaf")
+shader_parameter/tint = Color(0.95, 1.0, 0.9, 1)
+shader_parameter/wind_strength = 0.08
+shader_parameter/wind_speed = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_mud_wall"]
+albedo_color = Color(0.91, 0.87, 0.78, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof_tile"]
+albedo_color = Color(0.55, 0.22, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.549, 0.478, 0.396, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color(0.784, 0.616, 0.329, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp_glow"]
+albedo_color = Color(0.902, 0.624, 0.239, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.4, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.38, 0.24, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_kumkum"]
+albedo_color = Color(0.722, 0.161, 0.184, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_marigold"]
+albedo_color = Color(0.949, 0.624, 0.02, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lorry"]
+albedo_color = Color(0.949, 0.937, 0.894, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_house"]
+material = SubResource("Mat_mud_wall")
+size = Vector3(8.5, 3.6, 6.2)
+
+[sub_resource type="PrismMesh" id="Mesh_roof"]
+material = SubResource("Mat_roof_tile")
+size = Vector3(9.4, 2.2, 7.0)
+
+[sub_resource type="BoxMesh" id="Mesh_teashop"]
+material = SubResource("Mat_mud_wall")
+size = Vector3(6.2, 3.2, 4.4)
+
+[sub_resource type="CylinderMesh" id="Mesh_well"]
+material = SubResource("Mat_stone")
+top_radius = 1.4
+bottom_radius = 1.5
+height = 1.1
+
+[sub_resource type="BoxMesh" id="Mesh_dam"]
+material = SubResource("Mat_stone")
+size = Vector3(36, 3.2, 3.0)
+
+[sub_resource type="BoxMesh" id="Mesh_kopuram"]
+material = SubResource("Mat_marigold")
+size = Vector3(5.0, 6.5, 5.0)
+
+[sub_resource type="BoxMesh" id="Mesh_kopuram_top"]
+material = SubResource("Mat_kumkum")
+size = Vector3(3.4, 3.2, 3.4)
+
+[sub_resource type="CylinderMesh" id="Mesh_trunk"]
+material = SubResource("Mat_wood")
+top_radius = 0.25
+bottom_radius = 0.42
+height = 5.0
+
+[sub_resource type="SphereMesh" id="Mesh_canopy"]
+material = SubResource("Mat_foliage")
+radius = 2.8
+height = 4.2
+
+[sub_resource type="CylinderMesh" id="Mesh_lamp_post"]
+material = SubResource("Mat_brass")
+top_radius = 0.08
+bottom_radius = 0.1
+height = 4.2
+
+[sub_resource type="SphereMesh" id="Mesh_lamp_bulb"]
+material = SubResource("Mat_lamp_glow")
+radius = 0.26
+height = 0.52
+
+[sub_resource type="BoxMesh" id="Mesh_bed"]
+material = SubResource("Mat_wood")
+size = Vector3(1.4, 0.55, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_station"]
+size = Vector3(2.2, 1.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_zone"]
+size = Vector3(44, 8, 36)
+
+[sub_resource type="Curve3D" id="Curve3D_lorry"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 36, 0, -28, 0, 0, 0, 0, 0, 0, 36, 0, -58, 0, 0, 0, 0, 0, 0, 12, 0, -68),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="BoxMesh" id="Mesh_lorry"]
+material = SubResource("Mat_lorry")
+size = Vector3(2.6, 2.8, 6.2)
+
+[node name="MaruthamMVP" type="Node3D" node_paths=PackedStringArray("sun_light", "world_env", "player", "dialogue_runner", "hotbar", "hud", "livestock", "cooking", "santhai", "kollan", "ending_screen", "kanmoi_water_mesh")]
+script = ExtResource("1_wb")
+sun_light = NodePath("Sun")
+world_env = NodePath("WorldEnvironment")
+player = NodePath("Kathir")
+dialogue_runner = NodePath("Managers/DialogueRunner")
+hotbar = NodePath("UI/HUD/HotbarUI")
+hud = NodePath("UI/HUD")
+livestock = NodePath("Managers/LivestockManager")
+cooking = NodePath("Managers/CookingStation")
+santhai = NodePath("Managers/SanthaiMarket")
+kollan = NodePath("Managers/KollanUpgradeShop")
+ending_screen = NodePath("UI/EndingScreen")
+kanmoi_water_mesh = NodePath("KanmoiWaterPlane")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 18, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 45.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_marutham")
+
+[node name="GroundTerrain" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundTerrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("WorldShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="GroundTerrain"]
+mesh = SubResource("Mesh_ground")
+
+[node name="KanmoiWaterPlane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -56)
+mesh = SubResource("Mesh_kanmoi")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="PaattanOttuVeedu" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+
+[node name="Walls" type="MeshInstance3D" parent="Architecture/PaattanOttuVeedu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+mesh = SubResource("Mesh_house")
+
+[node name="Roof" type="MeshInstance3D" parent="Architecture/PaattanOttuVeedu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+mesh = SubResource("Mesh_roof")
+
+[node name="VellaiyanTeaKadai" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -8)
+
+[node name="Walls" type="MeshInstance3D" parent="Architecture/VellaiyanTeaKadai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("Mesh_teashop")
+
+[node name="KinaruWell" type="MeshInstance3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.55, 16)
+mesh = SubResource("Mesh_well")
+
+[node name="MariammanKoil" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -14)
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/MariammanKoil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+mesh = SubResource("Mesh_kopuram")
+
+[node name="Gopuram" type="MeshInstance3D" parent="Architecture/MariammanKoil"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.1, 0)
+mesh = SubResource("Mesh_kopuram_top")
+
+[node name="CheckDamWall" type="MeshInstance3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -34)
+mesh = SubResource("Mesh_dam")
+
+[node name="AalamaramTree" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Trunk" type="MeshInstance3D" parent="Architecture/AalamaramTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Architecture/AalamaramTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, 0)
+mesh = SubResource("Mesh_canopy")
+
+[node name="Lamp1" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2)
+
+[node name="Post" type="MeshInstance3D" parent="Architecture/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("Mesh_lamp_post")
+
+[node name="Bulb" type="MeshInstance3D" parent="Architecture/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, 0)
+mesh = SubResource("Mesh_lamp_bulb")
+
+[node name="Lamp2" type="Node3D" parent="Architecture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 12)
+
+[node name="Post" type="MeshInstance3D" parent="Architecture/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("Mesh_lamp_post")
+
+[node name="Bulb" type="MeshInstance3D" parent="Architecture/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, 0)
+mesh = SubResource("Mesh_lamp_bulb")
+
+[node name="CropPlots" type="Node3D" parent="."]
+
+[node name="CropPlot01" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 8)
+plot_id = "plot_01"
+
+[node name="CropPlot02" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 8)
+plot_id = "plot_02"
+
+[node name="CropPlot03" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+plot_id = "plot_03"
+
+[node name="CropPlot04" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
+plot_id = "plot_04"
+
+[node name="CropPlot05" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 11)
+plot_id = "plot_05"
+
+[node name="CropPlot06" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 11)
+plot_id = "plot_06"
+
+[node name="CropPlot07" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
+plot_id = "plot_07"
+
+[node name="CropPlot08" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11)
+plot_id = "plot_08"
+
+[node name="CropPlot09" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 14)
+plot_id = "plot_09"
+
+[node name="CropPlot10" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 14)
+plot_id = "plot_10"
+
+[node name="CropPlot11" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+plot_id = "plot_11"
+
+[node name="CropPlot12" parent="CropPlots" instance=ExtResource("6_plot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 14)
+plot_id = "plot_12"
+
+[node name="Kathir" parent="." node_paths=PackedStringArray("touch_joystick", "dialogue_runner") instance=ExtResource("5_kathir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 17.5)
+touch_joystick = NodePath("../UI/TouchControls/TouchJoystick")
+dialogue_runner = NodePath("../Managers/DialogueRunner")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Vellaiyan" parent="NPCs" node_paths=PackedStringArray("dialogue_runner") instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -5)
+npc_id = "vellaiyan"
+display_name = "Vellaiyan"
+dialogue_json_path = "res://data/dialogues_act1.json"
+dialogue_runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="Muthu" parent="NPCs" node_paths=PackedStringArray("dialogue_runner") instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 16)
+npc_id = "muthu"
+display_name = "Muthu"
+dialogue_json_path = "res://data/dialogues_key_scenes.json"
+start_node_id = "muthu_porch_01"
+dialogue_runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="Meenakshi" parent="NPCs" node_paths=PackedStringArray("dialogue_runner") instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+npc_id = "meenakshi"
+display_name = "Meenakshi"
+dialogue_json_path = "res://data/dialogues_act3_climax.json"
+start_node_id = "panchayat_open"
+dialogue_runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="Kollan" parent="NPCs" node_paths=PackedStringArray("dialogue_runner") instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -4)
+npc_id = "kollan"
+display_name = "Kollan"
+dialogue_json_path = "res://data/dialogues_act3_climax.json"
+start_node_id = "madai_breach_complete"
+dialogue_runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="Singaram" parent="NPCs" node_paths=PackedStringArray("dialogue_runner") instance=ExtResource("7_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29)
+npc_id = "singaram"
+display_name = "Singaram"
+dialogue_json_path = "res://data/dialogues_key_scenes.json"
+start_node_id = "singaram_buyout_warning"
+dialogue_runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="Stations" type="Node3D" parent="."]
+
+[node name="SleepSpot" type="StaticBody3D" parent="Stations" node_paths=PackedStringArray("player_combat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 18.2)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("16_ss")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stations/SleepSpot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_station")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stations/SleepSpot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_bed")
+
+[node name="SanthaiStation" type="StaticBody3D" parent="Stations" node_paths=PackedStringArray("target_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -14)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("21_sh")
+station_label = "Vaara Santhai Stall"
+target_panel = NodePath("../../UI/SanthaiKollanPanel")
+default_crop_id = "kambu"
+is_santhai = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stations/SanthaiStation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Shape_station")
+
+[node name="FishingSpot" type="StaticBody3D" parent="Stations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("17_gf")
+spot_type = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stations/FishingSpot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_station")
+
+[node name="HerbSpot" type="StaticBody3D" parent="Stations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("17_gf")
+spot_type = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stations/HerbSpot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_station")
+
+[node name="OreSpot" type="StaticBody3D" parent="Stations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -14)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("17_gf")
+spot_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stations/OreSpot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_station")
+
+[node name="Threats" type="Node3D" parent="."]
+
+[node name="EnemyRowdy1" parent="Threats" node_paths=PackedStringArray("player_body", "player_combat") instance=ExtResource("8_rowdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.2, -26)
+player_body = NodePath("../../Kathir")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
+[node name="EnemyRowdy2" parent="Threats" node_paths=PackedStringArray("player_body", "player_combat") instance=ExtResource("8_rowdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.2, -27)
+player_body = NodePath("../../Kathir")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+max_health = 110.0
+is_heavy_enemy = true
+
+[node name="KaattuPanni" parent="Threats" node_paths=PackedStringArray("player_body", "player_combat", "target_plots") instance=ExtResource("9_boar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.2, 10)
+player_body = NodePath("../../Kathir")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+target_plots = [NodePath("../../CropPlots/CropPlot04"), NodePath("../../CropPlots/CropPlot08")]
+
+[node name="LorryPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_lorry")
+
+[node name="LorryMover" type="PathFollow3D" parent="LorryPath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -28)
+script = ExtResource("20_lm")
+
+[node name="LorryMesh" type="MeshInstance3D" parent="LorryPath/LorryMover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("Mesh_lorry")
+
+[node name="FastTravelPoints" type="Node3D" parent="."]
+
+[node name="oor_bus_stand" type="Node3D" parent="FastTravelPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.2, 0)
+
+[node name="vivasaya_paguthi" type="Node3D" parent="FastTravelPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 17.5)
+
+[node name="north_check_dam" type="Node3D" parent="FastTravelPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -24)
+
+[node name="LocationMarkers" type="Node3D" parent="."]
+
+[node name="tea_kadai" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -5)
+
+[node name="aalamaram_bench" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="tea_kadai_closing" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -6)
+
+[node name="tea_kadai_shade" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
+
+[node name="mariamman_thidal" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -10)
+
+[node name="mechanic_shed" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 16)
+
+[node name="rekla_track" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 28)
+
+[node name="bullet_yard" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 14)
+
+[node name="clinic" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+
+[node name="oor_school" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -4)
+
+[node name="school_garden" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -2)
+
+[node name="clinic_quarters" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -12)
+
+[node name="mariamman_charity_desk" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -11)
+
+[node name="river_scrap_bank" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -4)
+
+[node name="kollan_pattarai" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -4)
+
+[node name="kollan_home" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -2)
+
+[node name="farmhouse" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29)
+
+[node name="agro_depot" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -10)
+
+[node name="highway_suv" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 4)
+
+[node name="north_check_dam" type="Node3D" parent="LocationMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="ZoneTriggers" type="Node3D" parent="."]
+
+[node name="FarmZone" type="Area3D" parent="ZoneTriggers" node_paths=PackedStringArray("minimap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 16)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("18_zt")
+zone_name = "Vivasaya Paguthi"
+minimap = NodePath("../../UI/HUD/MiniMapRoot/RadarOverlay")
+zone_music = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZoneTriggers/FarmZone"]
+shape = SubResource("Shape_zone")
+
+[node name="VillageZone" type="Area3D" parent="ZoneTriggers" node_paths=PackedStringArray("minimap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("18_zt")
+zone_name = "Oor Maiyam"
+minimap = NodePath("../../UI/HUD/MiniMapRoot/RadarOverlay")
+zone_music = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZoneTriggers/VillageZone"]
+shape = SubResource("Shape_zone")
+
+[node name="KanmoiZone" type="Area3D" parent="ZoneTriggers" node_paths=PackedStringArray("minimap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -38)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("18_zt")
+zone_name = "Kanmoi & Dam"
+minimap = NodePath("../../UI/HUD/MiniMapRoot/RadarOverlay")
+zone_music = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZoneTriggers/KanmoiZone"]
+shape = SubResource("Shape_zone")
+
+[node name="Managers" type="Node" parent="."]
+
+[node name="DialogueRunner" type="Node" parent="Managers" node_paths=PackedStringArray("player_combat")]
+script = ExtResource("10_dr")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
+[node name="LivestockManager" type="Node" parent="Managers"]
+script = ExtResource("11_lv")
+
+[node name="CookingStation" type="Node" parent="Managers" node_paths=PackedStringArray("player")]
+script = ExtResource("12_ck")
+player = NodePath("../../Kathir")
+
+[node name="SanthaiMarket" type="Node" parent="Managers"]
+script = ExtResource("13_sm")
+
+[node name="KollanUpgradeShop" type="Node" parent="Managers"]
+script = ExtResource("14_ks")
+
+[node name="NpcRoutineController" type="Node" parent="Managers"]
+script = ExtResource("15_nr")
+
+[node name="SandLorryTail" type="Node" parent="Managers" node_paths=PackedStringArray("lorry_node", "player_bike", "secret_yard_target")]
+script = ExtResource("19_lt")
+lorry_node = NodePath("../../LorryPath/LorryMover")
+player_bike = NodePath("../../Kathir")
+secret_yard_target = NodePath("../../FastTravelPoints/north_check_dam")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UI" node_paths=PackedStringArray("player_combat") instance=ExtResource("22_hud")]
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
+[node name="DialogueBox" parent="UI" node_paths=PackedStringArray("runner") instance=ExtResource("23_db")]
+runner = NodePath("../../Managers/DialogueRunner")
+
+[node name="PauseNotebook" parent="UI" node_paths=PackedStringArray("world_bootstrap") instance=ExtResource("24_pn")]
+world_bootstrap = NodePath("../..")
+
+[node name="SanthaiKollanPanel" parent="UI" node_paths=PackedStringArray("santhai_market", "kollan_shop", "player_combat") instance=ExtResource("25_sk")]
+santhai_market = NodePath("../../Managers/SanthaiMarket")
+kollan_shop = NodePath("../../Managers/KollanUpgradeShop")
+player_combat = NodePath("../../Kathir/SilambamCombat")
+
+[node name="EndingScreen" parent="UI" instance=ExtResource("26_es")]
+
+[node name="TouchControls" parent="UI" instance=ExtResource("27_tc")]
+
+[editable path="UI/HUD"]
+[connection signal="pressed" from="UI/HUD/PauseButton" to="UI/PauseNotebook" method="set_open" binds= [true]]

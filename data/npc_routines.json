@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "npcs": {
+    "vellaiyan": {"kaalai": "tea_kadai", "pagal": "tea_kadai", "maalai": "aalamaram_bench", "iravu": "tea_kadai_closing", "rain_shift": "tea_kadai_shade", "festival": "mariamman_thidal"},
+    "muthu": {"kaalai": "tea_kadai", "pagal": "mechanic_shed", "maalai": "rekla_track", "iravu": "bullet_yard", "rain_shift": "mechanic_shed", "festival": "mariamman_thidal"},
+    "meenakshi": {"kaalai": "clinic", "pagal": "oor_school", "maalai": "school_garden", "iravu": "clinic_quarters", "rain_shift": "oor_school", "festival": "mariamman_charity_desk"},
+    "kollan": {"kaalai": "river_scrap_bank", "pagal": "kollan_pattarai", "maalai": "kollan_pattarai", "iravu": "kollan_home", "rain_shift": "kollan_pattarai", "festival": "mariamman_thidal"},
+    "singaram": {"kaalai": "farmhouse", "pagal": "agro_depot", "maalai": "highway_suv", "iravu": "north_check_dam", "rain_shift": "farmhouse", "festival": "north_check_dam"}
+  }
+}
